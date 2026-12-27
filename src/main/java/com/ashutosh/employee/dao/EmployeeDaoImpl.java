@@ -22,13 +22,9 @@ public class EmployeeDaoImpl implements EmployeeDao {
     @Override
     public Optional<Employee> findByLoginId(String loginId) {
 
-        String jpql = "SELECT e FROM Employee e "
-                + "WHERE e.loginId = :loginId";
+        String jpql = "SELECT e FROM Employee e " + "WHERE e.loginId = :loginId";
 
-        Employee employee = entityManager
-                .createQuery(jpql, Employee.class)
-                .setParameter("loginId", loginId)
-                .getSingleResultOrNull();
+        Employee employee = entityManager.createQuery(jpql, Employee.class).setParameter("loginId", loginId).getSingleResultOrNull();
 
         return Optional.ofNullable(employee);
     }
@@ -36,13 +32,9 @@ public class EmployeeDaoImpl implements EmployeeDao {
     @Override
     public boolean existsByLoginId(String loginId) {
 
-        String jpql = "SELECT COUNT(e) FROM Employee e "
-                + "WHERE e.loginId = :loginId";
+        String jpql = "SELECT COUNT(e) FROM Employee e " + "WHERE e.loginId = :loginId";
 
-        Long count = entityManager
-                .createQuery(jpql, Long.class)
-                .setParameter("loginId", loginId)
-                .getSingleResult();
+        Long count = entityManager.createQuery(jpql, Long.class).setParameter("loginId", loginId).getSingleResult();
 
         return count > 0;
     }
@@ -50,11 +42,8 @@ public class EmployeeDaoImpl implements EmployeeDao {
     @Override
     public List<Employee> findAll() {
 
-        String jpql = "SELECT e FROM Employee e "
-                + "ORDER BY e.id DESC";
+        String jpql = "SELECT e FROM Employee e " + "ORDER BY e.id DESC";
 
-        return entityManager
-                .createQuery(jpql, Employee.class)
-                .getResultList();
+        return entityManager.createQuery(jpql, Employee.class).getResultList();
     }
 }

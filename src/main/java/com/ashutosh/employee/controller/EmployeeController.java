@@ -40,20 +40,15 @@ public class EmployeeController {
     }
 
     @PostMapping("/register")
-    public String register(@Valid @ModelAttribute("form") RegistrationForm form,
-                           BindingResult result,
-                           RedirectAttributes redirectAttributes) {
-        if (!result.hasErrors()
-                && employeeService.isLoginIdTaken(form.getLoginId())) {
-            result.rejectValue("loginId", "duplicate",
-                    "This login ID is already taken");
+    public String register(@Valid @ModelAttribute("form") RegistrationForm form, BindingResult result, RedirectAttributes redirectAttributes) {
+        if (!result.hasErrors() && employeeService.isLoginIdTaken(form.getLoginId())) {
+            result.rejectValue("loginId", "duplicate", "This login ID is already taken");
         }
         if (result.hasErrors()) {
             return "register";
         }
         employeeService.registerEmployee(form.toEmployee(), form.getPassword());
-        redirectAttributes.addFlashAttribute("message",
-                "Registration successful. Please log in.");
+        redirectAttributes.addFlashAttribute("message", "Registration successful. Please log in.");
         return "redirect:/login";
     }
 
@@ -63,11 +58,8 @@ public class EmployeeController {
     }
 
     @PostMapping("/login")
-    public String login(@RequestParam String loginId,
-                        @RequestParam String password,
-                        HttpServletRequest request, Model model) {
-        Optional<Employee> employee =
-                employeeService.authenticate(loginId, password);
+    public String login(@RequestParam String loginId, @RequestParam String password, HttpServletRequest request, Model model) {
+        Optional<Employee> employee = employeeService.authenticate(loginId, password);
         if (employee.isEmpty()) {
             model.addAttribute("error", "Invalid login ID or password");
             return "login";

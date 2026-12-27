@@ -28,9 +28,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public Optional<Employee> authenticate(String loginId, String rawPassword) {
-        return employeeDao.findByLoginId(loginId)
-                .filter(employee -> PasswordUtil.verifyPassword(
-                        rawPassword, employee.getPasswordHash()));
+        return employeeDao.findByLoginId(loginId).filter(employee -> PasswordUtil.verifyPassword(rawPassword, employee.getPasswordHash()));
     }
 
     @Override
