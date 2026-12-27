@@ -65,7 +65,7 @@ public class EmployeeController {
             return "login";
         }
         HttpSession session = request.getSession();
-        request.changeSessionId(); // stops reuse of an old session ID
+        request.changeSessionId();
         session.setAttribute(EMPLOYEE_NAME, employee.get().getName());
         return "redirect:/welcome";
     }
