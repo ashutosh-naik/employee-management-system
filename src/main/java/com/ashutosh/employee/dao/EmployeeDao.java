@@ -14,4 +14,6 @@ public interface EmployeeDao {
     boolean existsByLoginId(String loginId);
 
     List<Employee> findAll();
+
+    List<Employee> findAllExcept(Long id);
 }

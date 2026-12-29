@@ -13,5 +13,5 @@ public interface EmployeeService {
 
     boolean isLoginIdTaken(String loginId);
 
-    List<Employee> getAllEmployees();
+    List<Employee> getOtherEmployees(Long loggedInId);
 }

@@ -37,7 +37,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public List<Employee> getAllEmployees() {
-        return employeeDao.findAll();
+    public List<Employee> getOtherEmployees(Long loggedInId) {
+        return employeeDao.findAllExcept(loggedInId);
     }
 }

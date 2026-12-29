@@ -21,6 +21,7 @@ import java.util.Optional;
 public class EmployeeController {
 
     private static final String EMPLOYEE_NAME = "employeeName";
+    private static final String EMPLOYEE_ID = "employeeId";
 
     private final EmployeeService employeeService;
 
@@ -67,15 +68,17 @@ public class EmployeeController {
         HttpSession session = request.getSession();
         request.changeSessionId();
         session.setAttribute(EMPLOYEE_NAME, employee.get().getName());
+        session.setAttribute(EMPLOYEE_ID, employee.get().getId());
         return "redirect:/welcome";
     }
 
     @GetMapping("/welcome")
     public String welcome(HttpSession session, Model model) {
-        if (session.getAttribute(EMPLOYEE_NAME) == null) {
+        Long loggedInId = (Long) session.getAttribute(EMPLOYEE_ID);
+        if (loggedInId == null) {
             return "redirect:/login";
         }
-        model.addAttribute("employees", employeeService.getAllEmployees());
+        model.addAttribute("employees", employeeService.getOtherEmployees(loggedInId));
         return "welcome";
     }
 

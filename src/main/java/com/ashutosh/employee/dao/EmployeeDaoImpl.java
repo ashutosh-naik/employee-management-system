@@ -46,4 +46,12 @@ public class EmployeeDaoImpl implements EmployeeDao {
 
         return entityManager.createQuery(jpql, Employee.class).getResultList();
     }
+
+    @Override
+    public List<Employee> findAllExcept(Long id) {
+        String jpql = "SELECT e FROM Employee e WHERE e.id <> :id ORDER BY e.id DESC";
+        return entityManager.createQuery(jpql, Employee.class)
+                .setParameter("id", id)
+                .getResultList();
+    }
 }
