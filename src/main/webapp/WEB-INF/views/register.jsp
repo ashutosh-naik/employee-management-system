@@ -27,7 +27,7 @@
                 </div>
                 <div class="field">
                     <label for="dateOfBirth">Date of birth</label>
-                    <form:input path="dateOfBirth" type="date" cssErrorClass="invalid"/>
+                    <form:input path="dateOfBirth" type="date" min="1900-01-01" max="9999-12-31" cssErrorClass="invalid"/>
                     <form:errors path="dateOfBirth" cssClass="error"/>
                 </div>
                 <div class="field">
@@ -66,7 +66,7 @@
                 <div class="field">
                     <label for="loginId">Login ID</label>
                     <form:input path="loginId" cssErrorClass="invalid" autocomplete="username"/>
-                    <span class="hint">4-30 letters, numbers, dots or underscores</span>
+                    <span class="hint">Email or any username, 3-100 characters, no spaces</span>
                     <form:errors path="loginId" cssClass="error"/>
                 </div>
                 <div class="field">

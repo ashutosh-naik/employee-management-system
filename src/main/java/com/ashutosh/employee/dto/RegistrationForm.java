@@ -34,8 +34,8 @@ public class RegistrationForm {
     private String state;
 
     @NotNull(message = "Login ID is required")
-    @Pattern(regexp = "[A-Za-z0-9._]{4,30}",
-            message = "Use 4-30 letters, numbers, dots or underscores")
+    @Pattern(regexp = "\\S{3,100}",
+            message = "Use 3-100 characters, without spaces")
     private String loginId;
 
     @NotNull(message = "Password is required")
